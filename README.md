@@ -1,6 +1,6 @@
 # Quiet Chess
 
-[Download the Android APK](https://github.com/Aresikuli/ChessApp/releases/latest/download/quiet-chess-arm64.apk) · [Home screen preview](preview.png)
+[Download the Android APK](https://github.com/Aresikuli/ChessApp/raw/refs/heads/downloads/quiet-chess-arm64.apk) · [Home screen preview](preview.png)
 
 An offline Android chess trainer built with Flutter and Dart. The APK targets ARM64 phones running Android 7.0 (API 24) or later. No account, external service, network permission, cloud backup, advertising or analytics SDK is used. Uninstalling or clearing app data removes your practice history.
 
