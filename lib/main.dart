@@ -19,7 +19,59 @@ Future<void> main() async {
       'Chess pieces',
     ], await rootBundle.loadString('assets/notices.txt'));
   });
-  runApp(QuietChess(await Trainer.open()));
+  runApp(const Startup(Trainer.open));
+}
+
+class Startup extends StatefulWidget {
+  const Startup(this.open, {super.key});
+  final Future<Trainer> Function() open;
+  @override
+  State<Startup> createState() => _StartupState();
+}
+
+class _StartupState extends State<Startup> {
+  late Future<Trainer> loading = widget.open();
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Trainer>(
+    future: loading,
+    builder: (context, snapshot) {
+      if (snapshot.hasData) return QuietChess(snapshot.requireData);
+      return MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+          backgroundColor: paper,
+          body: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(28),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Quiet Chess', style: heading),
+                  gap,
+                  if (snapshot.hasError) ...[
+                    const Text(
+                      'Could not open your local training data.',
+                      style: strong,
+                    ),
+                    gap,
+                    SelectableText(snapshot.error.toString()),
+                    gap,
+                    FilledButton(
+                      onPressed: () => setState(() {
+                        loading = widget.open();
+                      }),
+                      child: const Text('Retry'),
+                    ),
+                  ] else
+                    const CircularProgressIndicator(color: forest),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
 }
 
 class QuietChess extends StatelessWidget {

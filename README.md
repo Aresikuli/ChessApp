@@ -53,6 +53,7 @@ flutter pub get
 dart analyze
 flutter test
 flutter build apk --release --target-platform android-arm64
+python3 tool/check_apk.py build/app/outputs/flutter-apk/app-release.apk
 adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 

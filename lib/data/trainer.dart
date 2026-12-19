@@ -23,8 +23,13 @@ class Trainer extends ChangeNotifier {
       data.map((v) => Drill.fromJson(v)).toList(),
       Stockfish(),
     );
-    await model.refresh();
-    return model;
+    try {
+      await model.refresh();
+      return model;
+    } catch (_) {
+      await model.store.close();
+      rethrow;
+    }
   }
 
   List<Drill> get due => state.due(pool, DateTime.now());

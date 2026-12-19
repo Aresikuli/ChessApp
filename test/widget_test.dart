@@ -14,6 +14,37 @@ import 'package:quiet_chess/engine/stockfish.dart';
 import 'package:quiet_chess/ui/board.dart';
 
 void main() {
+  testWidgets('startup failure is visible and retry reaches the board', (
+    tester,
+  ) async {
+    var attempts = 0;
+    final model = Trainer(Store(NativeDatabase.memory()), [
+      Drill(
+        'test',
+        Skill.openings,
+        'First move',
+        900,
+        Chess.DEFAULT_POSITION,
+        ['e2e4'],
+        'Play',
+        'Centre',
+      ),
+    ], Stockfish());
+    await tester.pumpWidget(
+      Startup(() async {
+        if (++attempts == 1) throw StateError('Storage unavailable');
+        await model.refresh();
+        return model;
+      }),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Storage unavailable'), findsOneWidget);
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Board), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    model.dispose();
+  });
   testWidgets('home board solves both plies and updates insights', (
     tester,
   ) async {
