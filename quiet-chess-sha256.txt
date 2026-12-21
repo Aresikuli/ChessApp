@@ -1,2 +1,2 @@
-93c879b0c6e8ddd42ae9c6ea4f0de71b8ebf9a3cf122d81fe2faa7ba7f34e5c2  quiet-chess-arm64.apk
-608ff0a92e30e4b09a6e6786f3826a04777151f917c7b55d8eac6e97bcf95958  quiet-chess-source.zip
+033304774cf7145f537533f7f02e92d27edac54ec76bb2bc267ebc1448ca6e51  quiet-chess-arm64.apk
+6ad91a0ae160e56d842ced4c713bb8b34119ec6f2bb372370e7a0db3774a37cd  quiet-chess-source.zip
