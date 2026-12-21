@@ -1,3 +1,4 @@
+import 'ui/review.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -159,6 +160,10 @@ class _ShellState extends State<Shell> {
             label: 'Study',
           ),
           NavigationDestination(
+            icon: Icon(Icons.manage_search),
+            label: 'Review',
+          ),
+          NavigationDestination(
             icon: Icon(Icons.bar_chart_rounded),
             label: 'Insights',
           ),
@@ -168,7 +173,8 @@ class _ShellState extends State<Shell> {
         listenable: model,
         builder: (_, _) => switch (page) {
           1 => Study(model),
-          2 => Insights(model),
+          2 => Library(model),
+          3 => Insights(model),
           _ => Home(model),
         },
       ),

@@ -15,7 +15,38 @@ class Store extends GeneratedDatabase {
   }
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
+  Future<void> _archive() => customStatement(
+    'CREATE TABLE IF NOT EXISTS archive(id INTEGER PRIMARY KEY, pgn TEXT, analysis TEXT)',
+  );
+  Future<void> saveReview(int id, String pgn, Map<String, dynamic> analysis) =>
+      customStatement('INSERT OR REPLACE INTO archive VALUES(?,?,?)', [
+        id,
+        pgn,
+        jsonEncode(analysis),
+      ]);
+  Future<List<Map<String, dynamic>>> archive() async => [
+    for (final row in await customSelect(
+      'SELECT id,pgn,analysis FROM archive WHERE id NOT IN (SELECT id FROM games) UNION ALL SELECT games.id,games.pgn,archive.analysis FROM games LEFT JOIN archive ON games.id=archive.id WHERE games.pgn != ? ORDER BY id DESC',
+      variables: [Variable.withString('')],
+    ).get())
+      {
+        'id': row.read<int>('id'),
+        'pgn': row.read<String>('pgn'),
+        'data': jsonDecode(row.readNullable<String>('analysis') ?? '{}'),
+      },
+  ];
+  Future<void> addDrill(Drill d) => transaction(() async {
+    await customStatement('INSERT OR IGNORE INTO custom VALUES(?,?)', [
+      d.id,
+      jsonEncode(d),
+    ]);
+    await customStatement('INSERT OR IGNORE INTO reviews VALUES(?,?,0,0,2.5)', [
+      d.id,
+      DateTime.now().millisecondsSinceEpoch,
+    ]);
+  });
+
   Future<void> _extras() async {
     await customStatement('CREATE TABLE puzzles(code INTEGER PRIMARY KEY)');
     await customStatement(
@@ -48,8 +79,10 @@ class Store extends GeneratedDatabase {
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (_, from, to) async {
       if (from < 2) await _extras();
+      await _archive();
     },
     onCreate: (_) async {
+      await _archive();
       await _extras();
       for (final sql in [
         'CREATE TABLE ratings(skill TEXT PRIMARY KEY, rating REAL, rd REAL, sigma REAL)',

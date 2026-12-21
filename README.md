@@ -4,6 +4,24 @@
 
 An offline Android chess trainer built with Flutter and Dart. The APK targets ARM64 phones running Android 7.0 (API 24) or later. No account, external service, network permission, cloud backup, advertising or analytics SDK is used. Uninstalling or clearing app data removes your practice history.
 
+## Version 1.2.0 — Offline game review
+
+Open **Review** and paste a game into the text box. Choose **Save & review**. You can also reopen games you played against the bot. Try this short game first.
+
+```pgn
+[White "Student"]
+[Black "Opponent"]
+[Result "0-1"]
+
+1. f3 e5 2. g4 Qh4# 0-1
+```
+
+- Import one standard chess game at a time using PGN, SAN or UCI coordinates. The parser reads the main line, skips comments, nested variations and numeric annotations, and supports custom FEN starts, castling and promotion. A standalone six-field FEN opens a position. Limits are 150,000 characters and 800 plies.
+- **Scan game** analyzes both colors, saving results after each ply. Stop and resume with the same button. Quick searches use depth 11 or 200 ms per search. **Deep** uses depth 18 or 1.4 seconds. Scores are estimates from White’s perspective. Positive values favor White, negative values favor Black and M denotes forced mate.
+- The graph shows the estimated score after each move, clipped at five pawns. Tap it or a turning point to inspect the position before that move. Loss thresholds are 40, 80 and 200 centipawns. Use the retry icon to add a position to your drills.
+- **Analyze position** compares up to three candidates. Tap a line to preview it. Play your own moves on the board, enable **Bot replies** to spar with Stockfish, or use **Undo** and **Return to game**. Variations are temporary and do not change the original moves.
+- Bookmark positions and save notes. The menu copies the current FEN, normalized main-line PGN or PGN annotated with your notes and engine findings to the system clipboard. Only copy material you want to share with your device clipboard.
+
 ## Version 1.1.0
 
 - **Study → Puzzle workshop** builds four-piece positions locally, checking for a unique fastest mate in one or two with Stockfish MultiPV. The app verifies the final checkmate using the rules library. It starts a batch on first use and replenishes it after the latest four are attempted. Generate requests another batch of up to four.
@@ -36,7 +54,7 @@ Each first attempt is a Glicko-2 rating period with a fixed opponent of the item
 
 The review scheduler uses SM-2 ease updates with a ten-minute lapse interval. Successful recalls use grades of four, with intervals of one day, six days, then the previous interval multiplied by ease. Failures use grade two, reset recall count and reduce ease to a minimum of 1.3.
 
-Drift schema version 2 uses parameterized SQL with explicit migrations. The original five tables are `ratings` (skill, rating, deviation, volatility), `attempts` (drill, skill, theme, result, timestamp), `reviews` (drill, due time, successful recalls, days, ease), `games` (ID, replayable UCI moves and settings as JSON, PGN movetext), and `custom` (game-derived drill ID and JSON). The migration adds preferences and puzzles. Each generated puzzle uses a single positive SQLite INTEGER PRIMARY KEY. Four squares, piece choices and side occupy 27 bits, followed by up to three 12-bit moves. The app reconstructs the FEN and labels when loading. SQLite page and record overhead and practice history are additional. Progress updates are transactional. Each game is saved after every move. End-of-game analysis and its review cards commit together.
+Drift schema version 3 uses parameterized SQL with explicit migrations. The original five tables are `ratings` (skill, rating, deviation, volatility), `attempts` (drill, skill, theme, result, timestamp), `reviews` (drill, due time, successful recalls, days, ease), `games` (ID, replayable UCI moves and settings as JSON, PGN movetext), and `custom` (game-derived drill ID and JSON). Version 3 adds the archive table for normalized game text, bookmarks, notes and cached engine analysis. Version 2 added preferences and puzzles. Each generated puzzle uses a single positive SQLite INTEGER PRIMARY KEY. Four squares, piece choices and side occupy 27 bits, followed by up to three 12-bit moves. The app reconstructs the FEN and labels when loading. SQLite page and record overhead and practice history are additional. Progress updates are transactional. Each game is saved after every move. End-of-game analysis and its review cards commit together.
 
 ### Data
 
