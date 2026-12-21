@@ -31,7 +31,7 @@ class _PracticeState extends State<Practice> {
   int ply = 0;
   String? alternateMate;
   bool busy = false, marked = false, finished = false, shown = false;
-  String? feedback;
+  String? feedback, hint;
   late bool guide = widget.lesson;
   int stage = 0;
   @override
@@ -71,6 +71,7 @@ class _PracticeState extends State<Practice> {
     setState(() {
       busy = true;
       feedback = null;
+      hint = null;
     });
     if (input != d.line[ply] && game.san(input).endsWith('#')) {
       // Tactical positions can have several equivalent mating moves.
@@ -100,6 +101,7 @@ class _PracticeState extends State<Practice> {
     setState(() {
       busy = true;
       feedback = null;
+      hint = null;
       game = Chess.fromFEN(d.fen);
       ply = 0;
     });
@@ -128,6 +130,7 @@ class _PracticeState extends State<Practice> {
       game = Chess.fromFEN(d.fen);
       ply = 0;
       feedback = null;
+      hint = null;
       busy = false;
       finished = false;
       shown = false;
@@ -179,6 +182,7 @@ class _PracticeState extends State<Practice> {
         gap,
         Board(
           game,
+          hint: hint,
           flipped: d.fen.contains(' b '),
           last: alternateMate ?? (ply == 0 ? null : d.line[ply - 1]),
           onMove: busy || finished || guide ? null : move,
@@ -256,6 +260,21 @@ class _PracticeState extends State<Practice> {
                 () => reset(d, retry: true),
                 icon: Icons.refresh,
               ),
+            if (feedback == null && hint == null)
+              TextButton.icon(
+                icon: const Icon(Icons.lightbulb_outline),
+                label: const Text('Hint · reveal piece & schedule review'),
+                onPressed: () async {
+                  setState(() {
+                    busy = true;
+                    hint = d.line[ply].substring(0, 2);
+                  });
+                  await mark(false);
+                  if (mounted) setState(() => busy = false);
+                },
+              ),
+            if (hint != null)
+              Text('Look for a move from $hint.', style: strong),
             TextButton(
               onPressed: showLine,
               child: const Text('Show solution & schedule review'),

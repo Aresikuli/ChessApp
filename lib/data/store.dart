@@ -15,13 +15,42 @@ class Store extends GeneratedDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+  Future<void> _extras() async {
+    await customStatement('CREATE TABLE puzzles(code INTEGER PRIMARY KEY)');
+    await customStatement(
+      'CREATE TABLE preferences(id INTEGER PRIMARY KEY, palette INTEGER)',
+    );
+  }
+
+  Future<List<int>> puzzles() async => [
+    for (final row in await customSelect('SELECT code FROM puzzles').get())
+      row.read<int>('code'),
+  ];
+  Future<void> savePuzzles(List<int> codes) => transaction(() async {
+    for (final code in codes) {
+      await customStatement('INSERT OR IGNORE INTO puzzles VALUES(?)', [code]);
+    }
+  });
+  Future<int> palette() async =>
+      (await customSelect(
+        'SELECT palette FROM preferences WHERE id=1',
+      ).getSingleOrNull())?.read<int>('palette') ??
+      0;
+  Future<void> setPalette(int value) => customStatement(
+    'INSERT OR REPLACE INTO preferences VALUES(1,?)',
+    [value],
+  );
   // This small schema uses Drift's parameterized custom SQL API exclusively.
   @override
   Iterable<TableInfo> get allTables => const [];
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (_, from, to) async {
+      if (from < 2) await _extras();
+    },
     onCreate: (_) async {
+      await _extras();
       for (final sql in [
         'CREATE TABLE ratings(skill TEXT PRIMARY KEY, rating REAL, rd REAL, sigma REAL)',
         'CREATE TABLE attempts(id INTEGER PRIMARY KEY, drill TEXT, skill TEXT, theme TEXT, correct INTEGER, at INTEGER)',

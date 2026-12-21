@@ -19,7 +19,18 @@ Future<void> main() async {
       'Chess pieces',
     ], await rootBundle.loadString('assets/notices.txt'));
   });
-  runApp(const Startup(Trainer.open));
+  runApp(
+    Startup(() async {
+      final trainer = await Trainer.open();
+      boardPalette.value = await trainer.store.palette();
+      if (trainer.generated.isEmpty) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          trainer.generate();
+        });
+      }
+      return trainer;
+    }),
+  );
 }
 
 class Startup extends StatefulWidget {

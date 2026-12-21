@@ -1,3 +1,4 @@
+import 'board.dart';
 import 'package:flutter/material.dart';
 import '../domain/training.dart';
 import '../data/trainer.dart';
@@ -20,6 +21,86 @@ class Study extends StatelessWidget {
     gap,
     const Text('Study', style: heading),
     gap,
+    Panel(
+      Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Row(
+              children: [
+                Icon(
+                  Icons.auto_awesome_mosaic_outlined,
+                  color: Color(0xff6756a2),
+                ),
+                SizedBox(width: 10),
+                Text('Puzzle workshop', style: strong),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              model.error ??
+                  'Mate in one or two · ${model.generated.length} saved offline',
+              style: subtitle,
+            ),
+            if (model.generating) const LinearProgressIndicator(),
+            Wrap(
+              spacing: 10,
+              children: [
+                if (model.generated.isNotEmpty)
+                  FilledButton(
+                    onPressed: () {
+                      final items = model.generated.reversed.toList();
+                      openPage(
+                        context,
+                        Practice(
+                          model,
+                          model.next(items) ?? items.first,
+                          pool: items,
+                        ),
+                      );
+                    },
+                    child: const Text('Practice'),
+                  ),
+                OutlinedButton(
+                  onPressed: model.generating ? null : model.generate,
+                  child: Text(model.generating ? 'Finding mates…' : 'Generate'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      color: const Color(0xffeeeaff),
+    ),
+    gap,
+    const Text('BOARD COLORS', style: small),
+    ValueListenableBuilder<int>(
+      valueListenable: boardPalette,
+      builder: (_, active, _) => Wrap(
+        spacing: 8,
+        children: [
+          for (int i = 0; i < palettes.length; i++)
+            ChoiceChip(
+              selected: i == active,
+              showCheckmark: false,
+              avatar: CircleAvatar(
+                backgroundColor: palettes[i].$3,
+                child: i == active
+                    ? const Icon(Icons.check, size: 15, color: Colors.white)
+                    : null,
+              ),
+              label: Text(palettes[i].$1),
+              selectedColor: palettes[i].$2,
+              onSelected: (_) async {
+                boardPalette.value = i;
+                await model.store.setPalette(i);
+              },
+            ),
+        ],
+      ),
+    ),
+    gap,
     const Text('SKILL MODULES', style: small),
     gap,
     for (final skill in Skill.values)
@@ -27,7 +108,16 @@ class Study extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 10),
         child: Panel(
           ListTile(
-            leading: Icon(icons[skill.index], color: forest),
+            leading: CircleAvatar(
+              backgroundColor: const [
+                Color(0xffffe2bf),
+                Color(0xffdbeafe),
+                Color(0xfffcdde6),
+                wash,
+                Color(0xffe8ddff),
+              ][skill.index],
+              child: Icon(icons[skill.index], color: ink),
+            ),
             title: Text(skill.label, style: strong),
             subtitle: Text(
               [
@@ -43,10 +133,14 @@ class Study extends StatelessWidget {
           ),
         ),
       ),
-    if (model.pool.length > model.core.length) ...[
+    if (model.pool.length > model.core.length + model.generated.length) ...[
       gap,
       const Text('FROM YOUR GAMES', style: small),
-      for (final d in model.pool.skip(model.core.length).toList().reversed)
+      for (final d
+          in model.pool
+              .where((d) => d.id.startsWith('game-'))
+              .toList()
+              .reversed)
         ListTile(
           title: Text(d.theme),
           subtitle: Text(d.note.split('. ').first),
@@ -150,7 +244,16 @@ class Insights extends StatelessWidget {
           children: [
             for (final skill in Skill.values)
               ListTile(
-                leading: Icon(icons[skill.index], color: forest),
+                leading: CircleAvatar(
+                  backgroundColor: const [
+                    Color(0xffffe2bf),
+                    Color(0xffdbeafe),
+                    Color(0xfffcdde6),
+                    wash,
+                    Color(0xffe8ddff),
+                  ][skill.index],
+                  child: Icon(icons[skill.index], color: ink),
+                ),
                 title: Text(skill.label, style: strong),
                 subtitle: Text(
                   'Volatility ${data.rating(skill).sigma.toStringAsFixed(5)}',

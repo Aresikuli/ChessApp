@@ -1,3 +1,5 @@
+import 'dart:math';
+import '../domain/generator.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
@@ -24,11 +26,48 @@ class Trainer extends ChangeNotifier {
       Stockfish(),
     );
     try {
+      model.generated.addAll((await model.store.puzzles()).map(unpackPuzzle));
       await model.refresh();
       return model;
     } catch (_) {
       await model.store.close();
       rethrow;
+    }
+  }
+
+  final generated = <Drill>[];
+  bool generating = false;
+  String? error;
+  Future<void> generate() async {
+    if (generating) return;
+    generating = true;
+    error = null;
+    notifyListeners();
+    try {
+      final codes = await compose(
+        Random(),
+        generated.map((d) => d.id).toSet(),
+        4,
+        (fen) async {
+          final lines = await engine.search(fen, depth: 6, ms: 90, count: 2);
+          final best = lines.first;
+          if (best.score < 29998 ||
+              lines.length < 2 ||
+              lines[1].score >= best.score) {
+            return null;
+          }
+          return best.moves;
+        },
+      );
+      if (codes.isEmpty) throw StateError('No unique mates');
+      await store.savePuzzles(codes);
+      generated.addAll(codes.map(unpackPuzzle));
+      await refresh();
+    } catch (e) {
+      error = 'Could not create puzzles. Tap Generate to retry.';
+    } finally {
+      generating = false;
+      notifyListeners();
     }
   }
 
@@ -49,7 +88,7 @@ class Trainer extends ChangeNotifier {
 
   Future<void> refresh() async {
     state = await store.load();
-    pool = [...core, ...await store.customDrills()];
+    pool = [...core, ...await store.customDrills(), ...generated];
     game = await store.lastGame();
     _refreshDeadlines();
   }
@@ -75,6 +114,12 @@ class Trainer extends ChangeNotifier {
   Future<void> record(Drill d, bool solved) async {
     await store.record(d, solved, DateTime.now());
     await refresh();
+    if (d.id.startsWith('local-') &&
+        !generated.reversed
+            .take(4)
+            .any((item) => !state.recent.any((a) => a.id == item.id))) {
+      unawaited(generate());
+    }
   }
 
   @override
