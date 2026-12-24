@@ -15,12 +15,14 @@ class Practice extends StatefulWidget {
     this.pool,
     this.reviews = false,
     this.lesson = false,
+    this.course = false,
+    this.combinations = false,
   });
   final Trainer model;
   final Drill drill;
   final String? initial;
   final List<Drill>? pool;
-  final bool reviews, lesson;
+  final bool reviews, lesson, course, combinations;
   @override
   State<Practice> createState() => _PracticeState();
 }
@@ -139,6 +141,18 @@ class _PracticeState extends State<Practice> {
     });
   }
 
+  Drill? following() {
+    if (widget.course) {
+      final items = widget.pool!;
+      final n = items.indexOf(d) + 1;
+      return n < items.length ? items[n] : null;
+    }
+    if (widget.combinations) return widget.model.next(widget.model.advanced);
+    return widget.reviews
+        ? widget.model.due.firstOrNull
+        : widget.model.next(widget.pool);
+  }
+
   void advance() {
     if (widget.lesson) {
       if (guide) {
@@ -154,9 +168,7 @@ class _PracticeState extends State<Practice> {
       Navigator.pop(context);
       return;
     }
-    final next = widget.reviews
-        ? widget.model.due.firstOrNull
-        : widget.model.next(widget.pool);
+    final next = following();
     if (next == null || next.id == d.id) {
       Navigator.pop(context);
       return;
@@ -166,14 +178,16 @@ class _PracticeState extends State<Practice> {
 
   @override
   Widget build(BuildContext context) {
-    final title = widget.lesson
+    final title = widget.course
+        ? (widget.pool!.last == d
+              ? 'Recall · 4 / 4'
+              : 'Decision ${widget.pool!.indexOf(d) + 1} / 3')
+        : widget.lesson
         ? ['Guided example', 'Active practice', 'Mastery check'][stage]
         : widget.reviews
         ? 'Due reviews'
         : 'Practice';
-    final next = widget.reviews
-        ? widget.model.due.firstOrNull
-        : widget.model.next(widget.pool);
+    final next = following();
     final end = next == null || next.id == d.id;
     return Scaffold(
       appBar: AppBar(title: Text(title)),
@@ -242,6 +256,10 @@ class _PracticeState extends State<Practice> {
                       ][stage]
                     : end
                     ? 'Finish'
+                    : widget.course
+                    ? (next == widget.pool!.last
+                          ? 'Start recall'
+                          : 'Next decision')
                     : 'Next drill',
                 advance,
               ),

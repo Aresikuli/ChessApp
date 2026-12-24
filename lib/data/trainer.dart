@@ -1,3 +1,4 @@
+import '../domain/advanced.dart';
 import 'dart:math';
 import '../domain/generator.dart';
 import 'dart:async';
@@ -32,6 +33,49 @@ class Trainer extends ChangeNotifier {
     } catch (_) {
       await model.store.close();
       rethrow;
+    }
+  }
+
+  final advanced = <Drill>[];
+  Set<String> completed = {};
+  bool composing = false, stop = false;
+  int made = 0;
+  String? generationError;
+  List<Drill> get fresh =>
+      advanced.where((d) => !state.reviews.containsKey(d.id)).toList();
+  Future<void> more() async {
+    if (composing) return;
+    composing = true;
+    stop = false;
+    made = 0;
+    generationError = null;
+    notifyListeners();
+    try {
+      final seen = await store.keys();
+      final rng = Random();
+      while (!stop && made < 10) {
+        final c = await findCombination(engine, rng, seen, () => stop);
+        if (c == null) {
+          if (!stop) {
+            generationError =
+                'No further clear mates found. Try another batch.';
+          }
+          break;
+        }
+        await store.insertCombination(c);
+        if (!advanced.any((d) => d.id == c.drill.id)) {
+          advanced.add(c.drill);
+          pool = [...pool, c.drill];
+        }
+        made++;
+        notifyListeners();
+      }
+    } catch (e) {
+      generationError =
+          'Generation interrupted. Saved puzzles are still available.';
+    } finally {
+      composing = false;
+      notifyListeners();
     }
   }
 
@@ -88,7 +132,12 @@ class Trainer extends ChangeNotifier {
 
   Future<void> refresh() async {
     state = await store.load();
-    pool = [...core, ...await store.customDrills(), ...generated];
+    completed = await store.completedSteps();
+    final saved = await store.combinations();
+    advanced
+      ..clear()
+      ..addAll(saved.map((c) => c.drill));
+    pool = [...core, ...await store.customDrills(), ...generated, ...advanced];
     game = await store.lastGame();
     _refreshDeadlines();
   }
@@ -114,6 +163,9 @@ class Trainer extends ChangeNotifier {
   Future<void> record(Drill d, bool solved) async {
     await store.record(d, solved, DateTime.now());
     await refresh();
+    if (d.id.startsWith('combo-') && fresh.length <= 2 && !composing) {
+      unawaited(more());
+    }
     if (d.id.startsWith('local-') &&
         !generated.reversed
             .take(4)
@@ -124,6 +176,7 @@ class Trainer extends ChangeNotifier {
 
   @override
   void dispose() {
+    stop = true;
     _timer?.cancel();
     engine.dispose();
     store.close();

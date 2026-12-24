@@ -1,3 +1,4 @@
+import '../domain/advanced.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:drift/drift.dart';
@@ -15,7 +16,37 @@ class Store extends GeneratedDatabase {
   }
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
+  Future<void> _combinations() async {
+    await customStatement(
+      'CREATE TABLE IF NOT EXISTS combinations(id INTEGER PRIMARY KEY, line BLOB NOT NULL, used INTEGER NOT NULL DEFAULT 0)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS attempts_drill ON attempts(drill, id)',
+    );
+  }
+
+  Future<Set<String>> completedSteps() async => {
+    for (final r in await customSelect(
+      "SELECT drill FROM attempts WHERE drill LIKE 'course-%' GROUP BY drill HAVING MAX(CASE WHEN correct=1 THEN id ELSE 0 END)=MAX(id)",
+    ).get())
+      r.read<String>('drill'),
+  };
+  Future<Set<int>> keys() async => {
+    for (final r in await customSelect('SELECT id FROM combinations').get())
+      r.read<int>('id'),
+  };
+  Future<List<Combination>> combinations() async => [
+    for (final r in await customSelect(
+      "SELECT c.id,c.line FROM combinations c LEFT JOIN reviews r ON r.drill='combo-'||c.id WHERE c.used=0 OR r.reps<4",
+    ).get())
+      Combination(r.read<int>('id'), r.read<Uint8List>('line')),
+  ];
+  Future<void> insertCombination(Combination c) => customStatement(
+    'INSERT OR IGNORE INTO combinations(id,line) VALUES(?,?)',
+    [c.key, c.bytes],
+  );
+
   Future<void> _archive() => customStatement(
     'CREATE TABLE IF NOT EXISTS archive(id INTEGER PRIMARY KEY, pgn TEXT, analysis TEXT)',
   );
@@ -80,6 +111,7 @@ class Store extends GeneratedDatabase {
     onUpgrade: (_, from, to) async {
       if (from < 2) await _extras();
       await _archive();
+      await _combinations();
     },
     onCreate: (_) async {
       await _archive();
@@ -93,6 +125,7 @@ class Store extends GeneratedDatabase {
       ]) {
         await customStatement(sql);
       }
+      await _combinations();
     },
   );
   Future<List<Drill>> customDrills() async => [
@@ -145,6 +178,11 @@ class Store extends GeneratedDatabase {
     bool solved,
     DateTime now,
   ) => transaction(() async {
+    if (d.id.startsWith('combo-')) {
+      await customStatement('UPDATE combinations SET used=1 WHERE id=?', [
+        int.parse(d.id.substring(6)),
+      ]);
+    }
     final state = await load();
     final next = state.rating(d.skill).update([
       (rating: d.level.toDouble(), rd: 60.0, score: solved ? 1.0 : 0.0),

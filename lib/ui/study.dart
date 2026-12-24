@@ -1,3 +1,4 @@
+import 'courses.dart';
 import 'board.dart';
 import 'package:flutter/material.dart';
 import '../domain/training.dart';
@@ -20,6 +21,17 @@ class Study extends StatelessWidget {
   Widget build(BuildContext context) => Reading([
     gap,
     const Text('Study', style: heading),
+    gap,
+    Panel(
+      ListTile(
+        leading: const Icon(Icons.menu_book, color: forest),
+        title: const Text('Opening lessons', style: strong),
+        subtitle: const Text('16 openings · 3 decisions + recall'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => openPage(context, Courses(model)),
+      ),
+      color: wash,
+    ),
     gap,
     Panel(
       Padding(
@@ -72,6 +84,59 @@ class Study extends StatelessWidget {
         ),
       ),
       color: const Color(0xffeeeaff),
+    ),
+    gap,
+    Panel(
+      Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text('Advanced combinations', style: strong),
+            Text(
+              'Mate in 3–5 · ${model.fresh.length} fresh · ${model.advanced.length - model.fresh.length} in review',
+              style: subtitle,
+            ),
+            if (model.composing) ...[
+              gap,
+              LinearProgressIndicator(value: model.made / 10),
+              Text('${model.made} / 10 saved', style: subtitle),
+            ],
+            if (model.generationError != null)
+              Text(model.generationError!, style: subtitle),
+            Wrap(
+              spacing: 8,
+              children: [
+                if (model.next(model.advanced) != null)
+                  FilledButton(
+                    onPressed: () => openPage(
+                      context,
+                      Practice(
+                        model,
+                        model.next(model.advanced)!,
+                        combinations: true,
+                      ),
+                    ),
+                    child: const Text('Practice'),
+                  ),
+                OutlinedButton(
+                  onPressed: model.composing
+                      ? () {
+                          model.stop = true;
+                        }
+                      : model.more,
+                  child: Text(model.composing ? 'Stop' : 'Generate 10'),
+                ),
+              ],
+            ),
+            const Text(
+              'New batches start when two fresh puzzles remain.',
+              style: subtitle,
+            ),
+          ],
+        ),
+      ),
+      color: const Color(0xffffeedc),
     ),
     gap,
     const Text('BOARD COLORS', style: small),
@@ -133,7 +198,7 @@ class Study extends StatelessWidget {
           ),
         ),
       ),
-    if (model.pool.length > model.core.length + model.generated.length) ...[
+    if (model.pool.any((d) => d.id.startsWith("game-"))) ...[
       gap,
       const Text('FROM YOUR GAMES', style: small),
       for (final d
@@ -157,8 +222,11 @@ class Module extends StatelessWidget {
   final Skill skill;
   @override
   Widget build(BuildContext context) {
-    final items = model.core.where((d) => d.skill == skill).toList()
-      ..sort((a, b) => a.level.compareTo(b.level));
+    final items =
+        model.core
+            .where((d) => d.skill == skill && !d.id.startsWith("course-"))
+            .toList()
+          ..sort((a, b) => a.level.compareTo(b.level));
     final lesson = items.where((d) => !d.id.startsWith('lc-')).toList();
     final groups = <String, List<Drill>>{};
     for (final d in items) {
@@ -171,14 +239,20 @@ class Module extends StatelessWidget {
         gap,
         Text(concepts[skill.index], style: strong),
         gap,
-        ActionButton(
-          'Start guided lesson',
-          () => openPage(
-            context,
-            Practice(model, lesson.first, pool: lesson, lesson: true),
+        if (skill == Skill.openings)
+          ActionButton(
+            'Opening lessons',
+            () => openPage(context, Courses(model)),
+          )
+        else
+          ActionButton(
+            'Start guided lesson',
+            () => openPage(
+              context,
+              Practice(model, lesson.first, pool: lesson, lesson: true),
+            ),
+            icon: Icons.play_arrow_rounded,
           ),
-          icon: Icons.play_arrow_rounded,
-        ),
         const SizedBox(height: 8),
         OutlinedButton(
           onPressed: () => openPage(
@@ -307,13 +381,19 @@ class Insights extends StatelessWidget {
           contentPadding: EdgeInsets.zero,
           title: Text(t, style: strong),
           trailing: Text('${misses[t]} misses', style: subtitle),
-          onTap: () {
-            final items = model.pool.where((d) => d.theme == t).toList();
-            openPage(
-              context,
-              Practice(model, model.next(items) ?? items.first, pool: items),
-            );
-          },
+          onTap: !model.pool.any((d) => d.theme == t)
+              ? null
+              : () {
+                  final items = model.pool.where((d) => d.theme == t).toList();
+                  openPage(
+                    context,
+                    Practice(
+                      model,
+                      model.next(items) ?? items.first,
+                      pool: items,
+                    ),
+                  );
+                },
         ),
       gap,
       TextButton(

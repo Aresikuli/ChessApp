@@ -4,6 +4,18 @@
 
 An offline Android chess trainer built with Flutter and Dart. The APK targets ARM64 phones running Android 7.0 (API 24) or later. No account, external service, network permission, cloud backup, advertising or analytics SDK is used. Uninstalling or clearing app data removes your practice history.
 
+## Version 1.3.0 — Short opening courses and advanced combinations
+
+Open **Study → Opening lessons**. Choose White or Black and expand a course. Study the sample line or start with a single decision. Three short exercises teach one decision each. The fourth exercise tests the whole three-move sequence against automatic replies. Continue lesson returns to the first decision whose most recent attempt was missing or incorrect. Other repertoire practice is under **Study → Openings**.
+
+White courses cover the Italian, Ruy López, Scotch, London, Queen’s Gambit, English and Vienna. Black courses cover the Sicilian, Caro-Kann, French, Slav, King’s Indian, Nimzo-Indian, Scandinavian, Petroff and Pirc.
+
+Open **Study → Advanced combinations → Generate 10**. Start practicing as soon as the first puzzle appears. Stop preserves completed puzzles. A new batch starts automatically when an attempt leaves at most two fresh combinations. Use the original workshop for four-piece mates in one or two.
+
+The local generator places seven pieces, including two defenders, on a legal board with neither king in check. Stockfish searches for mate in three to five moves. It compares two candidates at each learner decision, discards detected ties, and replays the line to verify checkmate. A bounded search can miss alternate solutions. These are composed mating exercises with a very large finite position space. Generation time varies by device. A search limit can end a batch early.
+
+Each combination uses a 47-bit position identifier and an 8, 11 or 14 byte solution blob. No FEN strings or analysis trees are stored for these puzzles. SQLite overhead and attempt history are additional. Used positions remain indexed for duplicate prevention. Only fresh and active review positions are decoded on startup.
+
 ## Version 1.2.0 — Offline game review
 
 Open **Review** and paste a game into the text box. Choose **Save & review**. You can also reopen games you played against the bot. Try this short game first.
@@ -54,13 +66,13 @@ Each first attempt is a Glicko-2 rating period with a fixed opponent of the item
 
 The review scheduler uses SM-2 ease updates with a ten-minute lapse interval. Successful recalls use grades of four, with intervals of one day, six days, then the previous interval multiplied by ease. Failures use grade two, reset recall count and reduce ease to a minimum of 1.3.
 
-Drift schema version 3 uses parameterized SQL with explicit migrations. The original five tables are `ratings` (skill, rating, deviation, volatility), `attempts` (drill, skill, theme, result, timestamp), `reviews` (drill, due time, successful recalls, days, ease), `games` (ID, replayable UCI moves and settings as JSON, PGN movetext), and `custom` (game-derived drill ID and JSON). Version 3 adds the archive table for normalized game text, bookmarks, notes and cached engine analysis. Version 2 added preferences and puzzles. Each generated puzzle uses a single positive SQLite INTEGER PRIMARY KEY. Four squares, piece choices and side occupy 27 bits, followed by up to three 12-bit moves. The app reconstructs the FEN and labels when loading. SQLite page and record overhead and practice history are additional. Progress updates are transactional. Each game is saved after every move. End-of-game analysis and its review cards commit together.
+Drift schema version 4 uses parameterized SQL with explicit migrations. The original five tables are `ratings` (skill, rating, deviation, volatility), `attempts` (drill, skill, theme, result, timestamp), `reviews` (drill, due time, successful recalls, days, ease), `games` (ID, replayable UCI moves and settings as JSON, PGN movetext), and `custom` (game-derived drill ID and JSON). Version 4 adds the combinations table and a lookup index for attempts. Version 3 adds the archive table for normalized game text, bookmarks, notes and cached engine analysis. Version 2 added preferences and puzzles. Each simple generated puzzle uses a single positive SQLite INTEGER PRIMARY KEY. Four squares, piece choices and side occupy 27 bits, followed by up to three 12-bit moves. The app reconstructs the FEN and labels when loading. SQLite page and record overhead and practice history are additional. Progress updates are transactional. Each game is saved after every move. End-of-game analysis and its review cards commit together.
 
 ### Data
 
-The 1,154 exercises comprise 385 tactics, 18 openings, 301 middlegames, 228 endgames and 222 calculation positions. Each JSON object contains a stable `id`, `skill`, `theme`, integer `level`, starting `fen`, space-separated UCI `line`, `prompt` and coaching `note`. The line starts and ends with a learner move, alternating with automatic opponent replies. The trainer checks the intended continuation and accepts immediate alternative checkmates. It does not adjudicate every equivalent continuation.
+The 1,218 exercises comprise 385 tactics, 82 openings, 301 middlegames, 228 endgames and 222 calculation positions. Each JSON object contains a stable `id`, `skill`, `theme`, integer `level`, starting `fen`, space-separated UCI `line`, `prompt` and coaching `note`. The line starts and ends with a learner move, alternating with automatic opponent replies. The trainer checks the intended continuation and accepts immediate alternative checkmates. It does not adjudicate every equivalent continuation.
 
-1,115 positions are adapted from the [CC0 Lichess puzzle database](https://database.lichess.org/#puzzles). For `lc-XXXXX`, XXXXX is the original puzzle ID. The original opponent move is applied before saving the FEN. Items span 600–2199 and were sampled by theme and rating band, with popularity at least 92, at least 150 plays and rating deviation at most 92. The other 39 exercises include authored examples, opening sequences and historical combinations. Their levels are estimates.
+1,115 positions are adapted from the [CC0 Lichess puzzle database](https://database.lichess.org/#puzzles). For `lc-XXXXX`, XXXXX is the original puzzle ID. The original opponent move is applied before saving the FEN. Items span 600–2199 and were sampled by theme and rating band, with popularity at least 92, at least 150 plays and rating deviation at most 92. The other 103 exercises include authored examples, opening sequences and historical combinations. Their levels are estimates.
 
 ### Native engine
 

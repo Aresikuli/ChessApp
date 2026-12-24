@@ -11538,5 +11538,645 @@
     "line": "g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8",
     "prompt": "Fianchetto the king bishop, play …d6 and castle.",
     "note": "Challenge the broad white centre with pieces first. Prepare the …e5 or …c5 break after castling."
+  },
+  {
+    "id": "course-0-0",
+    "skill": "openings",
+    "theme": "Italian Game",
+    "level": 900,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "line": "g1f3",
+    "prompt": "Attack e5 with a knight.",
+    "note": "Nf3 develops toward the centre and asks Black to defend e5."
+  },
+  {
+    "id": "course-0-1",
+    "skill": "openings",
+    "theme": "Italian Game",
+    "level": 1000,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "line": "f1c4",
+    "prompt": "Target f7 with a bishop.",
+    "note": "Bc4 attacks the pawn protected only by the king. Keep an eye on …d5."
+  },
+  {
+    "id": "course-0-2",
+    "skill": "openings",
+    "theme": "Italian Game",
+    "level": 1100,
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "line": "e1g1",
+    "prompt": "Secure your king.",
+    "note": "Castle before opening the centre. Next consider c3 and d4."
+  },
+  {
+    "id": "course-0-3",
+    "skill": "openings",
+    "theme": "Italian Game",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "line": "g1f3 b8c6 f1c4 f8c5 e1g1",
+    "prompt": "Recall all three moves without help.",
+    "note": "Develop with tempo. Castle before opening the centre. Next consider c3 and d4."
+  },
+  {
+    "id": "course-1-0",
+    "skill": "openings",
+    "theme": "Ruy López",
+    "level": 900,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "line": "g1f3",
+    "prompt": "Develop against e5.",
+    "note": "The king knight attacks e5 and clears g1 for castling."
+  },
+  {
+    "id": "course-1-1",
+    "skill": "openings",
+    "theme": "Ruy López",
+    "level": 1000,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "line": "f1b5",
+    "prompt": "Challenge the defender of e5.",
+    "note": "Bb5 threatens to remove the defending knight. Taking e5 too soon can allow …Qd4."
+  },
+  {
+    "id": "course-1-2",
+    "skill": "openings",
+    "theme": "Ruy López",
+    "level": 1100,
+    "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+    "line": "b5a4",
+    "prompt": "Retreat along the diagonal.",
+    "note": "Ba4 keeps pressure on c6 and preserves the bishop pair."
+  },
+  {
+    "id": "course-1-3",
+    "skill": "openings",
+    "theme": "Ruy López",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "line": "g1f3 b8c6 f1b5 a7a6 b5a4",
+    "prompt": "Recall all three moves without help.",
+    "note": "Pressure the centre. Ba4 keeps pressure on c6 and preserves the bishop pair."
+  },
+  {
+    "id": "course-2-0",
+    "skill": "openings",
+    "theme": "Scotch Game",
+    "level": 900,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "line": "g1f3",
+    "prompt": "Attack e5 with the knight.",
+    "note": "Nf3 prepares a central recapture."
+  },
+  {
+    "id": "course-2-1",
+    "skill": "openings",
+    "theme": "Scotch Game",
+    "level": 1000,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "line": "d2d4",
+    "prompt": "Break with the queen pawn.",
+    "note": "d4 attacks e5 immediately and frees the c1 bishop."
+  },
+  {
+    "id": "course-2-2",
+    "skill": "openings",
+    "theme": "Scotch Game",
+    "level": 1100,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+    "line": "f3d4",
+    "prompt": "Recapture with a piece.",
+    "note": "Nxd4 brings the knight to the centre. A queen recapture would expose it to attack."
+  },
+  {
+    "id": "course-2-3",
+    "skill": "openings",
+    "theme": "Scotch Game",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "line": "g1f3 b8c6 d2d4 e5d4 f3d4",
+    "prompt": "Recall all three moves without help.",
+    "note": "Open the centre. Nxd4 brings the knight to the centre. A queen recapture would expose it to attack."
+  },
+  {
+    "id": "course-3-0",
+    "skill": "openings",
+    "theme": "London System",
+    "level": 900,
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+    "line": "c1f4",
+    "prompt": "Develop the queen bishop outside the chain.",
+    "note": "Bf4 gets the bishop out before e3 closes the diagonal."
+  },
+  {
+    "id": "course-3-1",
+    "skill": "openings",
+    "theme": "London System",
+    "level": 1000,
+    "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+    "line": "e2e3",
+    "prompt": "Support d4 and open the king bishop.",
+    "note": "e3 reinforces d4 and frees the bishop on f1."
+  },
+  {
+    "id": "course-3-2",
+    "skill": "openings",
+    "theme": "London System",
+    "level": 1100,
+    "fen": "rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4",
+    "line": "c2c3",
+    "prompt": "Reinforce d4 with the c-pawn.",
+    "note": "c3 completes the triangle and leaves d2 available for the b1 knight."
+  },
+  {
+    "id": "course-3-3",
+    "skill": "openings",
+    "theme": "London System",
+    "level": 1250,
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+    "line": "c1f4 g8f6 e2e3 c7c5 c2c3",
+    "prompt": "Recall all three moves without help.",
+    "note": "Build the triangle. c3 completes the triangle and leaves d2 available for the b1 knight."
+  },
+  {
+    "id": "course-4-0",
+    "skill": "openings",
+    "theme": "Queen’s Gambit",
+    "level": 900,
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+    "line": "c2c4",
+    "prompt": "Offer a flank pawn.",
+    "note": "c4 challenges Black’s central pawn. If taken, e3 can prepare recovery."
+  },
+  {
+    "id": "course-4-1",
+    "skill": "openings",
+    "theme": "Queen’s Gambit",
+    "level": 1000,
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+    "line": "b1c3",
+    "prompt": "Add another attacker to d5.",
+    "note": "Nc3 pressures d5 and supports e4."
+  },
+  {
+    "id": "course-4-2",
+    "skill": "openings",
+    "theme": "Queen’s Gambit",
+    "level": 1100,
+    "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+    "line": "c1g5",
+    "prompt": "Pin the f6 knight to the queen.",
+    "note": "Bg5 makes it harder for the knight to move. Expect …Be7 to break the pin."
+  },
+  {
+    "id": "course-4-3",
+    "skill": "openings",
+    "theme": "Queen’s Gambit",
+    "level": 1250,
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+    "line": "c2c4 e7e6 b1c3 g8f6 c1g5",
+    "prompt": "Recall all three moves without help.",
+    "note": "Challenge d5. Bg5 makes it harder for the knight to move. Expect …Be7 to break the pin."
+  },
+  {
+    "id": "course-5-0",
+    "skill": "openings",
+    "theme": "English Opening",
+    "level": 900,
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "line": "c2c4",
+    "prompt": "Control d5 with a flank pawn.",
+    "note": "c4 controls d5 while keeping both centre pawns flexible."
+  },
+  {
+    "id": "course-5-1",
+    "skill": "openings",
+    "theme": "English Opening",
+    "level": 1000,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+    "line": "b1c3",
+    "prompt": "Bring the queen knight toward d5.",
+    "note": "Nc3 adds control over d5 and e4."
+  },
+  {
+    "id": "course-5-2",
+    "skill": "openings",
+    "theme": "English Opening",
+    "level": 1100,
+    "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/2P5/2N5/PP1PPPPP/R1BQKBNR w KQkq - 2 3",
+    "line": "g2g3",
+    "prompt": "Prepare a kingside fianchetto.",
+    "note": "g3 prepares Bg2. Look down the long diagonal toward d5."
+  },
+  {
+    "id": "course-5-3",
+    "skill": "openings",
+    "theme": "English Opening",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "line": "c2c4 e7e5 b1c3 g8f6 g2g3",
+    "prompt": "Recall all three moves without help.",
+    "note": "Control from a distance. g3 prepares Bg2. Look down the long diagonal toward d5."
+  },
+  {
+    "id": "course-6-0",
+    "skill": "openings",
+    "theme": "Vienna Game",
+    "level": 900,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "line": "b1c3",
+    "prompt": "Develop the queen knight first.",
+    "note": "Nc3 protects e4 and keeps f3 free for a possible pawn advance."
+  },
+  {
+    "id": "course-6-1",
+    "skill": "openings",
+    "theme": "Vienna Game",
+    "level": 1000,
+    "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 3",
+    "line": "f1c4",
+    "prompt": "Aim the bishop at f7.",
+    "note": "Bc4 attacks a sensitive square without committing the pawn centre."
+  },
+  {
+    "id": "course-6-2",
+    "skill": "openings",
+    "theme": "Vienna Game",
+    "level": 1100,
+    "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 4 4",
+    "line": "d2d3",
+    "prompt": "Support e4 with the d-pawn.",
+    "note": "d3 makes room for the c1 bishop. Check king safety before playing f4."
+  },
+  {
+    "id": "course-6-3",
+    "skill": "openings",
+    "theme": "Vienna Game",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "line": "b1c3 b8c6 f1c4 f8c5 d2d3",
+    "prompt": "Recall all three moves without help.",
+    "note": "Keep the f-pawn flexible. d3 makes room for the c1 bishop. Check king safety before playing f4."
+  },
+  {
+    "id": "course-7-0",
+    "skill": "openings",
+    "theme": "Sicilian Defense",
+    "level": 900,
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "line": "c7c5",
+    "prompt": "Challenge d4 from the flank.",
+    "note": "c5 creates an imbalance and contests d4."
+  },
+  {
+    "id": "course-7-1",
+    "skill": "openings",
+    "theme": "Sicilian Defense",
+    "level": 1000,
+    "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "line": "d7d6",
+    "prompt": "Support the c-pawn with a central pawn.",
+    "note": "d6 protects c5 and controls e5."
+  },
+  {
+    "id": "course-7-2",
+    "skill": "openings",
+    "theme": "Sicilian Defense",
+    "level": 1100,
+    "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+    "line": "c5d4",
+    "prompt": "Exchange on d4.",
+    "note": "cxd4 trades a wing pawn for a central pawn and opens the c-file for a rook."
+  },
+  {
+    "id": "course-7-3",
+    "skill": "openings",
+    "theme": "Sicilian Defense",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "line": "c7c5 g1f3 d7d6 d2d4 c5d4",
+    "prompt": "Recall all three moves without help.",
+    "note": "Trade a flank pawn. cxd4 trades a wing pawn for a central pawn and opens the c-file for a rook."
+  },
+  {
+    "id": "course-8-0",
+    "skill": "openings",
+    "theme": "Caro-Kann",
+    "level": 900,
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "line": "c7c6",
+    "prompt": "Prepare …d5 with the c-pawn.",
+    "note": "c6 supports the break without blocking the light bishop."
+  },
+  {
+    "id": "course-8-1",
+    "skill": "openings",
+    "theme": "Caro-Kann",
+    "level": 1000,
+    "fen": "rnbqkbnr/pp1ppppp/2p5/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "line": "d7d5",
+    "prompt": "Strike at e4.",
+    "note": "d5 challenges the centre. Watch how White answers before choosing a structure."
+  },
+  {
+    "id": "course-8-2",
+    "skill": "openings",
+    "theme": "Caro-Kann",
+    "level": 1100,
+    "fen": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+    "line": "c8f5",
+    "prompt": "Develop outside the pawn chain.",
+    "note": "Bf5 activates the bishop before …e6 closes its route."
+  },
+  {
+    "id": "course-8-3",
+    "skill": "openings",
+    "theme": "Caro-Kann",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "line": "c7c6 d2d4 d7d5 e4e5 c8f5",
+    "prompt": "Recall all three moves without help.",
+    "note": "Free the light bishop. Bf5 activates the bishop before …e6 closes its route."
+  },
+  {
+    "id": "course-9-0",
+    "skill": "openings",
+    "theme": "French Defense",
+    "level": 900,
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "line": "e7e6",
+    "prompt": "Prepare …d5 with the e-pawn.",
+    "note": "e6 gives d5 support. The c8 bishop will need a route later."
+  },
+  {
+    "id": "course-9-1",
+    "skill": "openings",
+    "theme": "French Defense",
+    "level": 1000,
+    "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "line": "d7d5",
+    "prompt": "Contest e4 directly.",
+    "note": "d5 attacks the head of White’s centre."
+  },
+  {
+    "id": "course-9-2",
+    "skill": "openings",
+    "theme": "French Defense",
+    "level": 1100,
+    "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+    "line": "c7c5",
+    "prompt": "Attack the base of the chain.",
+    "note": "c5 attacks d4. Follow with …Nc6 and consider …Qb6."
+  },
+  {
+    "id": "course-9-3",
+    "skill": "openings",
+    "theme": "French Defense",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "line": "e7e6 d2d4 d7d5 e4e5 c7c5",
+    "prompt": "Recall all three moves without help.",
+    "note": "Undermine the base. c5 attacks d4. Follow with …Nc6 and consider …Qb6."
+  },
+  {
+    "id": "course-10-0",
+    "skill": "openings",
+    "theme": "Slav Defense",
+    "level": 900,
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+    "line": "c7c6",
+    "prompt": "Support d5 while keeping the bishop free.",
+    "note": "c6 reinforces d5 and leaves the c8 bishop’s diagonal open."
+  },
+  {
+    "id": "course-10-1",
+    "skill": "openings",
+    "theme": "Slav Defense",
+    "level": 1000,
+    "fen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+    "line": "g8f6",
+    "prompt": "Control e4 with a knight.",
+    "note": "Nf6 restricts the central advance e4."
+  },
+  {
+    "id": "course-10-2",
+    "skill": "openings",
+    "theme": "Slav Defense",
+    "level": 1100,
+    "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+    "line": "d5c4",
+    "prompt": "Enter the main line by taking on c4.",
+    "note": "dxc4 releases the tension. After a4, …Bf5 develops the bishop."
+  },
+  {
+    "id": "course-10-3",
+    "skill": "openings",
+    "theme": "Slav Defense",
+    "level": 1250,
+    "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+    "line": "c7c6 g1f3 g8f6 b1c3 d5c4",
+    "prompt": "Recall all three moves without help.",
+    "note": "Hold d5 flexibly. dxc4 releases the tension. After a4, …Bf5 develops the bishop."
+  },
+  {
+    "id": "course-11-0",
+    "skill": "openings",
+    "theme": "King’s Indian Defense",
+    "level": 900,
+    "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+    "line": "g8f6",
+    "prompt": "Prevent an easy e4.",
+    "note": "Nf6 controls e4 while keeping the centre flexible."
+  },
+  {
+    "id": "course-11-1",
+    "skill": "openings",
+    "theme": "King’s Indian Defense",
+    "level": 1000,
+    "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+    "line": "g7g6",
+    "prompt": "Make room for the king bishop.",
+    "note": "g6 opens g7 and supports the bishop’s new square."
+  },
+  {
+    "id": "course-11-2",
+    "skill": "openings",
+    "theme": "King’s Indian Defense",
+    "level": 1100,
+    "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+    "line": "f8g7",
+    "prompt": "Place the bishop on the long diagonal.",
+    "note": "Bg7 prepares castling. Plan …d6 and a later …e5 or …c5."
+  },
+  {
+    "id": "course-11-3",
+    "skill": "openings",
+    "theme": "King’s Indian Defense",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+    "line": "g8f6 c2c4 g7g6 b1c3 f8g7",
+    "prompt": "Recall all three moves without help.",
+    "note": "Build a fianchetto. Bg7 prepares castling. Plan …d6 and a later …e5 or …c5."
+  },
+  {
+    "id": "course-12-0",
+    "skill": "openings",
+    "theme": "Nimzo-Indian Defense",
+    "level": 900,
+    "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+    "line": "g8f6",
+    "prompt": "Control e4 with a knight.",
+    "note": "Nf6 prevents White from taking the full centre immediately."
+  },
+  {
+    "id": "course-12-1",
+    "skill": "openings",
+    "theme": "Nimzo-Indian Defense",
+    "level": 1000,
+    "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+    "line": "e7e6",
+    "prompt": "Open the king bishop’s diagonal.",
+    "note": "e6 prepares both …Bb4 and …d5."
+  },
+  {
+    "id": "course-12-2",
+    "skill": "openings",
+    "theme": "Nimzo-Indian Defense",
+    "level": 1100,
+    "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+    "line": "f8b4",
+    "prompt": "Pin the c3 knight.",
+    "note": "Bb4 stops the knight from supporting e4 freely. Exchanging may double White’s c-pawns."
+  },
+  {
+    "id": "course-12-3",
+    "skill": "openings",
+    "theme": "Nimzo-Indian Defense",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+    "line": "g8f6 c2c4 e7e6 b1c3 f8b4",
+    "prompt": "Recall all three moves without help.",
+    "note": "Restrain e4. Bb4 stops the knight from supporting e4 freely. Exchanging may double White’s c-pawns."
+  },
+  {
+    "id": "course-13-0",
+    "skill": "openings",
+    "theme": "Scandinavian Defense",
+    "level": 900,
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "line": "d7d5",
+    "prompt": "Challenge e4 immediately.",
+    "note": "d5 attacks the centre on the first move."
+  },
+  {
+    "id": "course-13-1",
+    "skill": "openings",
+    "theme": "Scandinavian Defense",
+    "level": 1000,
+    "fen": "rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+    "line": "d8d5",
+    "prompt": "Recapture with the queen.",
+    "note": "Qxd5 restores material. Anticipate Nc3 with tempo."
+  },
+  {
+    "id": "course-13-2",
+    "skill": "openings",
+    "theme": "Scandinavian Defense",
+    "level": 1100,
+    "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3",
+    "line": "d5a5",
+    "prompt": "Retreat to the a-file.",
+    "note": "Qa5 avoids the knight and keeps pressure along the a5–e1 diagonal."
+  },
+  {
+    "id": "course-13-3",
+    "skill": "openings",
+    "theme": "Scandinavian Defense",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "line": "d7d5 e4d5 d8d5 b1c3 d5a5",
+    "prompt": "Recall all three moves without help.",
+    "note": "Manage queen tempo. Qa5 avoids the knight and keeps pressure along the a5–e1 diagonal."
+  },
+  {
+    "id": "course-14-0",
+    "skill": "openings",
+    "theme": "Petroff Defense",
+    "level": 900,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "line": "g8f6",
+    "prompt": "Counterattack e4 with a knight.",
+    "note": "Nf6 creates a counterthreat instead of defending e5."
+  },
+  {
+    "id": "course-14-1",
+    "skill": "openings",
+    "theme": "Petroff Defense",
+    "level": 1000,
+    "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 0 3",
+    "line": "d7d6",
+    "prompt": "Drive the knight away first.",
+    "note": "d6 forces the knight back. An immediate recapture can run into Qe2."
+  },
+  {
+    "id": "course-14-2",
+    "skill": "openings",
+    "theme": "Petroff Defense",
+    "level": 1100,
+    "fen": "rnbqkb1r/ppp2ppp/3p1n2/8/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 4",
+    "line": "f6e4",
+    "prompt": "Recover the pawn.",
+    "note": "Nxe4 restores material. A later …d5 can anchor the knight."
+  },
+  {
+    "id": "course-14-3",
+    "skill": "openings",
+    "theme": "Petroff Defense",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "line": "g8f6 f3e5 d7d6 e5f3 f6e4",
+    "prompt": "Recall all three moves without help.",
+    "note": "Time the recapture. Nxe4 restores material. A later …d5 can anchor the knight."
+  },
+  {
+    "id": "course-15-0",
+    "skill": "openings",
+    "theme": "Pirc Defense",
+    "level": 900,
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "line": "d7d6",
+    "prompt": "Control e5 with a pawn on the sixth rank.",
+    "note": "d6 keeps e5 under control and prepares …Nf6."
+  },
+  {
+    "id": "course-15-1",
+    "skill": "openings",
+    "theme": "Pirc Defense",
+    "level": 1000,
+    "fen": "rnbqkbnr/ppp1pppp/3p4/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 2",
+    "line": "g8f6",
+    "prompt": "Attack e4 with the king knight.",
+    "note": "Nf6 makes White commit a defender to e4."
+  },
+  {
+    "id": "course-15-2",
+    "skill": "openings",
+    "theme": "Pirc Defense",
+    "level": 1100,
+    "fen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/2N5/PPP2PPP/R1BQKBNR b KQkq - 2 3",
+    "line": "g7g6",
+    "prompt": "Prepare the king bishop’s fianchetto.",
+    "note": "g6 prepares …Bg7. Choose a future central break based on White’s setup."
+  },
+  {
+    "id": "course-15-3",
+    "skill": "openings",
+    "theme": "Pirc Defense",
+    "level": 1250,
+    "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "line": "d7d6 d2d4 g8f6 b1c3 g7g6",
+    "prompt": "Recall all three moves without help.",
+    "note": "Invite a centre. g6 prepares …Bg7. Choose a future central break based on White’s setup."
   }
 ]
